@@ -131,6 +131,11 @@ right-to-left layouts the bar shrinks toward the right.
 See [`example/lib/main.dart`](example/lib/main.dart) for a small chat screen
 with a view-once photo and disappearing messages.
 
+## Read more
+
+[A photo that opens only once is harder than it looks in Flutter](https://latth.medium.com/a-photo-that-opens-only-once-is-harder-than-it-looks-in-flutter-4b684a1a3122):
+the timing bugs behind this package and how they were fixed.
+
 ## License
 
 MIT
