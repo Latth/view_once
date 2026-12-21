@@ -1,5 +1,7 @@
 # view_once
 
+[![pub package](https://img.shields.io/pub/v/view_once.svg)](https://pub.dev/packages/view_once)
+
 View-once and disappearing content for Flutter.
 
 * **`ViewOnce`**: content that opens a single time. A countdown runs while it
