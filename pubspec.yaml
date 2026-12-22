@@ -1,9 +1,9 @@
 name: view_once
 description: >-
-  View-once and disappearing content widgets for Flutter. Content that opens
-  a single time with a countdown, and list items that animate away when they
-  expire. Works with any chat UI. No dependencies.
-version: 0.1.0
+  View-once and disappearing content widgets for Flutter. Content that opens a
+  single time with a countdown, and list items that animate away. Works with
+  any chat UI.
+version: 0.1.1
 repository: https://github.com/Latth/view_once
 issue_tracker: https://github.com/Latth/view_once/issues
 topics:

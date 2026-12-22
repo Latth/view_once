@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+// Newer Flutter versions move Theme to the material_ui package. This import
+// still works in all versions, and keeps the package free of dependencies.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' show Theme;
+import 'package:flutter/widgets.dart';
 
 /// A thin bar that shrinks as [remaining] goes from 1.0 to 0.0.
 ///

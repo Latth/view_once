@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
@@ -159,10 +160,23 @@ class _VanishingState extends State<Vanishing>
   @override
   Widget build(BuildContext context) {
     if (_vanished) return const SizedBox.shrink();
-    return SizeTransition(
-      sizeFactor: _curved,
-      axis: widget.axis,
-      axisAlignment: -1,
+    final isVertical = widget.axis == Axis.vertical;
+    // Like SizeTransition, whose alignment parameter differs between Flutter
+    // versions.
+    return AnimatedBuilder(
+      animation: _curved,
+      builder: (context, child) {
+        // Some curves go below 0, which Align doesn't accept.
+        final factor = math.max(_curved.value, 0.0);
+        return ClipRect(
+          child: Align(
+            alignment: AlignmentDirectional.topStart,
+            heightFactor: isVertical ? factor : null,
+            widthFactor: isVertical ? null : factor,
+            child: child,
+          ),
+        );
+      },
       child: FadeTransition(opacity: _curved, child: widget.child),
     );
   }

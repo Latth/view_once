@@ -4,6 +4,41 @@ import 'package:view_once/src/vanishing.dart' show vanishingClock;
 import 'package:view_once/view_once.dart';
 
 void main() {
+  testWidgets('shrinks along the axis and keeps its start in place',
+      (tester) async {
+    const box = Key('box');
+    for (final axis in Axis.values) {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: UnconstrainedBox(
+            key: ValueKey(axis),
+            alignment: Alignment.topLeft,
+            child: Vanishing(
+              expiresAt: DateTime.now().add(const Duration(seconds: 1)),
+              axis: axis,
+              // Goes below 0 on the way, which must not throw.
+              curve: Curves.easeInOutBack,
+              child: const SizedBox(key: box, width: 100, height: 100),
+            ),
+          ),
+        ),
+      );
+      expect(tester.getSize(find.byType(Vanishing)), const Size(100, 100));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(milliseconds: 150));
+      final size = tester.getSize(find.byType(Vanishing));
+      expect(axis == Axis.vertical ? size.width : size.height, 100);
+      expect(axis == Axis.vertical ? size.height : size.width,
+          inExclusiveRange(20, 80));
+      expect(tester.getTopLeft(find.byKey(box)), Offset.zero);
+      await tester.pump(const Duration(milliseconds: 140));
+      expect(tester.takeException(), isNull);
+      await tester.pumpAndSettle();
+      expect(find.byKey(box), findsNothing);
+    }
+  });
+
   late int vanishedCount;
 
   setUp(() => vanishedCount = 0);

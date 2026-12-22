@@ -1,3 +1,10 @@
+## 0.1.1
+
+* Replaced a deprecated Flutter API in `Vanishing`. It looks and works the
+  same.
+* Shorter package description, and links to the article about the timing bugs
+  behind this package.
+
 ## 0.1.0
 
 * First release.
